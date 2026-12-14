@@ -4,29 +4,17 @@ namespace ConveyorCore
 {
 NodeIndex Network::AddSegment(std::int32_t Length)
 {
-    if (Length < 1)
-    {
-        return InvalidIndex;
-    }
-    return AddNode(NodeKind::Segment, Length);
+    return Length < 1 ? InvalidIndex : AddNode(NodeKind::Segment, Length);
 }
 
 NodeIndex Network::AddSource(std::int32_t Period)
 {
-    if (Period < 1)
-    {
-        return InvalidIndex;
-    }
-    return AddNode(NodeKind::Source, 0, Period);
+    return Period < 1 ? InvalidIndex : AddNode(NodeKind::Source, 0, Period);
 }
 
 NodeIndex Network::AddSink(std::int32_t Period)
 {
-    if (Period < 1)
-    {
-        return InvalidIndex;
-    }
-    return AddNode(NodeKind::Sink, 0, Period);
+    return Period < 1 ? InvalidIndex : AddNode(NodeKind::Sink, 0, Period);
 }
 
 NodeIndex Network::AddSplitter()

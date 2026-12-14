@@ -162,19 +162,16 @@ UInstancedStaticMeshComponent* AConveyorSimActor::AddMeshes(FName Name, UStaticM
 
 void AConveyorSimActor::ApplySettings()
 {
-	// Each setter rebuilds the network, so only the values that changed are passed on
+	// SetSettings rebuilds the network, so it is only called when a value changed
+	ConveyorCore::BuildSettings Wanted;
+	Wanted.SourcePeriod = SourcePeriod;
+	Wanted.SinkPeriod = SinkPeriod;
+	Wanted.MergerWeights = {MergerWeights.X, MergerWeights.Y};
+
 	const ConveyorCore::BuildSettings& Current = Factory.Settings();
-	if (Current.SourcePeriod != SourcePeriod)
+	if (Current.SourcePeriod != Wanted.SourcePeriod || Current.SinkPeriod != Wanted.SinkPeriod || Current.MergerWeights != Wanted.MergerWeights)
 	{
-		Factory.SetSourcePeriod(SourcePeriod);
-	}
-	if (Current.SinkPeriod != SinkPeriod)
-	{
-		Factory.SetSinkPeriod(SinkPeriod);
-	}
-	if (Current.MergerWeights[0] != MergerWeights.X || Current.MergerWeights[1] != MergerWeights.Y)
-	{
-		Factory.SetMergerWeights(MergerWeights.X, MergerWeights.Y);
+		Factory.SetSettings(Wanted);
 	}
 	Factory.SetMode(bActiveVersion ? ConveyorCore::TickMode::Active : ConveyorCore::TickMode::Full);
 }

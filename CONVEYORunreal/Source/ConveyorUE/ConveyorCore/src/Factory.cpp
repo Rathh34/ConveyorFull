@@ -58,33 +58,29 @@ void Factory::Tick()
 
 Result Factory::Place(std::int32_t X, std::int32_t Y, NodeKind Kind, Direction Facing)
 {
-    if (!m_Layout.Contains(X, Y))
-    {
-        return Result::OutOfGrid;
-    }
     // Machines own no cell, the item on the tile would have nowhere to stay
     if (IsOccupied(X, Y) && (Kind == NodeKind::Source || Kind == NodeKind::Sink))
     {
         return Result::SegmentOccupied;
     }
-
-    m_Layout.Place(X, Y, Kind, Facing);
+    if (m_Layout.Place(X, Y, Kind, Facing) != Result::Ok)
+    {
+        return Result::OutOfGrid;
+    }
     Rebuild();
     return Result::Ok;
 }
 
 Result Factory::Remove(std::int32_t X, std::int32_t Y)
 {
-    if (!m_Layout.Contains(X, Y))
-    {
-        return Result::OutOfGrid;
-    }
     if (IsOccupied(X, Y))
     {
         return Result::SegmentOccupied;
     }
-
-    m_Layout.Clear(X, Y);
+    if (m_Layout.Clear(X, Y) != Result::Ok)
+    {
+        return Result::OutOfGrid;
+    }
     Rebuild();
     return Result::Ok;
 }
@@ -98,21 +94,11 @@ Result Factory::SetRunning(std::int32_t X, std::int32_t Y, bool bRunning)
     return m_Sim.SetRunning(m_Built.TileNode[m_Layout.TileIndex(X, Y)], bRunning);
 }
 
-void Factory::SetSourcePeriod(std::int32_t Period)
+void Factory::SetSettings(const BuildSettings& NewSettings)
 {
-    m_Settings.SourcePeriod = std::max(Period, 1);
-    Rebuild();
-}
-
-void Factory::SetSinkPeriod(std::int32_t Period)
-{
-    m_Settings.SinkPeriod = std::max(Period, 1);
-    Rebuild();
-}
-
-void Factory::SetMergerWeights(std::int32_t Weight0, std::int32_t Weight1)
-{
-    m_Settings.MergerWeights = {std::max(Weight0, 1), std::max(Weight1, 1)};
+    m_Settings.SourcePeriod = std::max(NewSettings.SourcePeriod, 1);
+    m_Settings.SinkPeriod = std::max(NewSettings.SinkPeriod, 1);
+    m_Settings.MergerWeights = {std::max(NewSettings.MergerWeights[0], 1), std::max(NewSettings.MergerWeights[1], 1)};
     Rebuild();
 }
 

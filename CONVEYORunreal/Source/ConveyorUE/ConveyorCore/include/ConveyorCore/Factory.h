@@ -27,9 +27,7 @@ public:
     Result SetRunning(std::int32_t X, std::int32_t Y, bool bRunning);
 
     /* Applied to every source, sink or merger. Values below 1 are raised to 1 */
-    void SetSourcePeriod(std::int32_t Period);
-    void SetSinkPeriod(std::int32_t Period);
-    void SetMergerWeights(std::int32_t Weight0, std::int32_t Weight1);
+    void SetSettings(const BuildSettings& NewSettings);
     const BuildSettings& Settings() const { return m_Settings; }
 
     void SetMode(TickMode Mode) { m_Sim.SetMode(Mode); }
