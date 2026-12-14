@@ -1,0 +1,10 @@
+# ConveyorCore v1, weighted merger throughput share
+# compiler MSVC 1951, optimised build
+# two sources at one item per tick, 5 cell belts into the merger, 10000 ticks
+weight0,weight1,taken0,taken1,share0,expected0
+1,1,2499,2499,0.5000,0.5000
+2,1,3332,1666,0.6667,0.6667
+3,1,3749,1249,0.7501,0.7500
+5,1,4165,833,0.8333,0.8333
+1,4,1000,3998,0.2001,0.2000
+3,2,3000,1998,0.6002,0.6000

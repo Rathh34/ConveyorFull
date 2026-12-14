@@ -1,0 +1,24 @@
+# CMake / CLion
+CONVEYOR/build/
+CONVEYOR/out/
+cmake-build-*/
+vcpkg_installed/
+imgui.ini
+
+# IDEs
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+
+# Unreal, anywhere in the repo
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+*.sln
+*.slnx
+*.vcxproj*
+*.xcodeproj
+*.xcworkspace
